@@ -1,0 +1,27 @@
+# Publish to the VS Code Marketplace via Trusted Publishing (GitHub OIDC, no stored secret).
+# Trigger: publishing a GitHub release whose tag is v<package.json version>, e.g. `gh release create v0.0.2`.
+name: publish
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check tag matches package.json version
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          if [ "$v" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json version $v"
+            exit 1
+          fi
+      - run: npx --yes @vscode/vsce publish --oidc

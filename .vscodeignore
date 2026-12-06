@@ -3,3 +3,4 @@ sample.cmd
 .gitignore
 .gitattributes
 *.vsix
+.github/

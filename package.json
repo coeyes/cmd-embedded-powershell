@@ -3,7 +3,7 @@
   "displayName": "CMD Embedded PowerShell",
   "description": "Highlights the PowerShell part below a #PS_BEGIN line in .cmd/.bat polyglot scripts.",
   "publisher": "coeyes",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "license": "MIT",
   "repository": {
     "type": "git",
