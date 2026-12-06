@@ -1,0 +1,29 @@
+{
+  "name": "cmd-embedded-powershell",
+  "displayName": "CMD Embedded PowerShell",
+  "description": "Highlights the PowerShell part below a #PS_BEGIN line in .cmd/.bat polyglot scripts.",
+  "publisher": "coeyes",
+  "version": "0.0.1",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/coeyes/cmd-embedded-powershell.git"
+  },
+  "bugs": { "url": "https://github.com/coeyes/cmd-embedded-powershell/issues" },
+  "homepage": "https://github.com/coeyes/cmd-embedded-powershell#readme",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Programming Languages"],
+  "keywords": ["batch", "cmd", "bat", "powershell", "polyglot", "syntax", "highlight"],
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "source.batchfile.embedded-powershell",
+        "path": "./syntaxes/cmd-embedded-ps.tmLanguage.json",
+        "injectTo": ["source.batchfile"],
+        "embeddedLanguages": {
+          "meta.embedded.block.powershell": "powershell"
+        }
+      }
+    ]
+  }
+}

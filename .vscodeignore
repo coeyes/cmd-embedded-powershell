@@ -1,0 +1,5 @@
+check-scopes.js
+sample.cmd
+.gitignore
+.gitattributes
+*.vsix

@@ -1,0 +1,16 @@
+{
+  "scopeName": "source.batchfile.embedded-powershell",
+  "injectionSelector": "L:source.batchfile - meta.embedded",
+  "patterns": [{ "include": "#ps-block" }],
+  "repository": {
+    "ps-block": {
+      "begin": "^(#PS_BEGIN)\\s*$",
+      "beginCaptures": {
+        "1": { "name": "comment.line.number-sign.powershell" }
+      },
+      "end": "(?!x)x",
+      "contentName": "meta.embedded.block.powershell source.powershell",
+      "patterns": [{ "include": "source.powershell" }]
+    }
+  }
+}
